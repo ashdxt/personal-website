@@ -28,6 +28,10 @@ jobs:
         run: npm ci
       - name: Build Quartz
         run: npx quartz build
+      - name: Add Cat Tetris at /cat-tetris
+        run: |
+          git clone --depth 1 https://github.com/ashdxt/cat-tetris.git public/cat-tetris
+          rm -rf public/cat-tetris/.git
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
